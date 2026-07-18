@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>My Secret Letter ❤️</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+    box-sizing:border-box;
+    font-family:'Georgia',serif;
+}
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:'Georgia',serif;
+}
+
+#bg-video{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-1;
+}
+
+/* pages */
+
+.page{
+
+display:none;
+
+width:100%;
+height:100%;
+
+justify-content:center;
+align-items:center;
+
+flex-direction:column;
+
+}
+
+
+.show{
+
+display:flex;
+
+}
+
+
+
+/* HOME */
+
+.home h1{
+
+color:white;
+
+font-size:32px;
+
+text-shadow:0 5px 15px #555;
+
+}
+
+
+.btn{
+
+padding:15px 45px;
+
+border:none;
+
+border-radius:40px;
+
+background:#ff4081;
+
+color:white;
+
+font-size:18px;
+
+cursor:pointer;
+
+box-shadow:0 10px 20px #777;
+
+}
+
+
+/* PASSWORD */
+
+
+.card{
+
+background:rgba(255,255,255,.85);
+
+padding:35px;
+
+border-radius:25px;
+
+text-align:center;
+
+box-shadow:0 15px 40px #555;
+
+backdrop-filter:blur(10px);
+
+}
+
+
+input{
+
+padding:12px;
+
+border-radius:20px;
+
+border:2px solid pink;
+
+text-align:center;
+
+font-size:16px;
+
+} 
+/* LETTER */
+
+.letter{
+
+width:340px;
+
+padding:35px;
+
+background:#fffaf3;
+
+border-radius:15px;
+
+box-shadow:0 15px 40px #555;
+
+animation:open 1s;
+
+}
+
+
+@keyframes open{
+
+from{
+
+opacity:0;
+
+transform:scale(.5);
+
+}
+
+to{
+
+opacity:1;
+
+transform:scale(1);
+
+}
+
+}
+
+
+
+.letter h2{
+
+text-align:center;
+
+color:#e91e63;
+
+}
+
+
+.letter p{
+
+font-size:17px;
+
+line-height:1.8;
+
+color:#555;
+
+}
+
+
+.letter {
+    max-height: 400px;   /* taas ng letter box */
+    overflow-y: auto;    /* lalabas ang scroll kapag mahaba */
+    padding-right: 10px; /* para di dumikit sa scrollbar */
+}
+.name{
+
+text-align:right;
+
+color:#e91e63;
+
+font-weight:bold;
+
+}
+
+
+
+/* HEARTS */
+
+
+.heart{
+
+position:absolute;
+
+bottom:-20px;
+
+animation:float 6s linear infinite;
+
+}
+
+
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-800px);
+
+opacity:0;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline id="bg-video">
+    <source src="bg.mp4" type="video/mp4">
+</video>
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+<!-- HOME -->
+
+<div class="page show" id="home">
+
+<h1>
+A Letter For You 🩷
+</h1>
+
+<button class="btn" onclick="openPass()">
+OPEN 💌
+</button>
+
+</div>
+
+<!-- PASSWORD -->
+
+<div class="page" id="password">
+
+<div class="card">
+
+<h2>
+Secret Password 🔐
+</h2>
+
+<input
+type="password"
+id="pass"
+placeholder="Enter Password">
+
+<br><br>
+
+<button class="btn" onclick="check()">
+OPEN
+</button>
+
+<p id="wrong" style="color:red"></p>
+
+</div>
+
+</div>
+
+<!-- LETTER -->
+
+<div class="page" id="letter">
+
+<div class="letter">
+
+<h2>
+Dear Baby
+</h2>
+
+<p>
+
+Hi love,
+
+<br><br>
+
+Hi, baby.
+
+Happy 1st monthsary sa atin. 🤍
+
+Sorry baby nakalimutan ko, pero pag sayo ok lanh kasi alam kong busy ka. Medyo nalungkot ako kasi wala rin akong naihandang gift para sayo. Since ldr tayo, hindi rin kita mayakap o makasama personally, so I made this little letter instead. I hope this can somehow make you smile.
+
+Thank you for staying with me, for your patience, for your love, and for choosing me every single day. Kahit minsan sobrang seloso ko or may nagagawa akong mali, you always make me feel loved in ways na hindi ko maexplain.
+
+I know hindi madali ang ldr. There are days na gusto lang kitang makita, mayakap, at makasama, pero hanggang screen lang muna tayo. I miss you more than you know, and i can't wait for the day na hindi na tayo kailangan umasa sa chats.
+
+I'm sorry if minsan nagooverthink ako or hindi ako perfect. But one thing i can promise is that I'll always do my best to love you the way you deserve.
+
+This isn't an expensive gift, but every line here is genuine. I made this because i want you to know how much you mean to me.
+
+Here's to our first monthsary, and to many more months and years together. I hope one day we'll look back at this and smile, knowing that we made it despite the distance.
+
+I love you so much, baby. Always and forever. 💖
+
+<br><br>
+
+I hope you always remember how special you are.
+
+<br><br>
+
+I love you always ❤️
+
+</p>
+
+<p class="name">
+- bf mong may bitaw 💕
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function openPass(){
+document.getElementById("bgMusic").play().catch(err => console.log(err));
+
+home.classList.remove("show");
+password.classList.add("show");
+}
+function check(){
+
+let answer=document.getElementById("pass").value;
+
+if(answer=="shalani"){
+
+password.classList.remove("show");
+letter.classList.add("show");
+
+}else{
+
+document.getElementById("wrong").innerHTML="Wrong password 💔";
+
+}
+
+}
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="🩷🩵";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=20+Math.random()*30+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+},500);
+
+</script>
+
+</body>
+</html>
